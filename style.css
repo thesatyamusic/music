@@ -238,8 +238,8 @@ button { font: inherit; }
   margin-bottom: 12px;
 }
 .class-price { display: flex; align-items: baseline; gap: 8px; }
-.class-price strong { font-size: clamp(32px, 4vw, 42px); font-weight: 800; letter-spacing: -.06em; }
-.class-price span { color: rgba(255,255,255,.75); font-size: 16px; }
+.class-price strong { font-size: 16px /*clamp(32px, 4vw, 42px)*/; font-weight: 300; letter-spacing: -.06em; }
+.class-price span { color: rgba(255,255,255,.8); font-size: 16px; font-weight: 800;}
 .class-divider { height: 1px; background: rgba(255,255,255,.28); margin: 25px 0 22px; }
 .class-times { display: flex; flex-direction: column; gap: 9px; }
 .class-times span {
@@ -380,10 +380,10 @@ button { font: inherit; }
   .section-heading h2 { font-size: 34px; }
   .eyebrow { font-size: 9px; margin-bottom: 8px; }
 
-  .courses-section { padding: 42px 0 48px; }
+  .courses-section { padding: 24px 0 48px; }
   .carousel-track { gap: 12px; }
-  .course-item { width: 255px; aspect-ratio: 4 / 5; height: auto; }
-  .gallery-item { width: 255px; aspect-ratio: 4 / 5; height: auto; }
+  .course-item { width: 150px; aspect-ratio: 4 / 5; height: auto; }
+  .gallery-item { width: 200px; aspect-ratio: 4 / 5; height: auto; }
   .gallery-controls { margin-top: 14px; }
 
   .academy-statement { padding: 58px 0; }
@@ -433,4 +433,199 @@ button { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+
+
+
+
+
+
+/* OUR LEARNING PROGRAMS */
+
+.programs-section {
+  background: var(--soft-white);
+}
+
+.program-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.program-card {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.program-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(0,0,0,.06);
+}
+
+.program-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--light-grey);
+}
+
+.program-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.program-content {
+  padding: 27px;
+}
+
+.program-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 15px;
+}
+
+.program-title-row h3 {
+  font-size: clamp(25px, 2.5vw, 30px);
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -.045em;
+}
+
+.program-badge {
+  display: inline-block;
+  padding: 8px 12px;
+  border: 1px solid #D4AF37;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #FFF2B8, #D4AF37, #F9E7A0);
+  color: #543900;
+  font-size: 11px;
+  font-weight: 900;
+  white-space: nowrap;
+  box-shadow: 0 0 8px rgba(212,175,55,.45), 0 0 18px rgba(212,175,55,.20);
+  animation: goldGlow 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes goldGlow {
+  from {
+    box-shadow: 0 0 5px rgba(212,175,55,.35);
+  }
+  to {
+    box-shadow: 0 0 12px rgba(212,175,55,.75), 0 0 25px rgba(212,175,55,.35);
+  }
+}
+
+.program-description {
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: -.045em;
+}
+
+.program-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 24px 0;
+}
+
+.program-content h4 {
+  color: var(--maroon);
+  font-size: 17px;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+.program-benefits {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.program-benefits li {
+  position: relative;
+  padding-left: 26px;
+  color: var(--dark-grey);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.program-benefits li::before {
+  content: "\f00c";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  position: absolute;
+  left: 0;
+  top: 3px;
+  color: var(--maroon);
+  font-size: 14px;
+}
+
+
+/* ROCKSCHOOL BLUE THEME */
+
+.program-card:first-child .rockschool-blue,
+.program-card:first-child .program-content h4 {
+  color: #0057A8;
+}
+
+.program-card:first-child .program-benefits li::before {
+  color: #0057A8;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .program-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .program-content {
+    padding: 25px;
+  }
+}
+
+@media (max-width: 600px) {
+  .programs-section {
+    padding: 16px 0;
+  }
+
+  .program-content {
+    padding: 23px 20px;
+  }
+
+  .program-title-row h3 {
+    font-size: 25px;
+  }
+
+  .program-badge {
+    font-size: 10px;
+  }
+
+  .program-description {
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  .program-content h4 {
+    font-size: 16px;
+  }
+
+  .program-benefits {
+    gap: 13px;
+  }
+
+  .program-benefits li {
+    font-size: 14px;
+    line-height: 1.65;
+  }
 }
